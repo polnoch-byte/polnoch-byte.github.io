@@ -6,9 +6,9 @@
 
 ## Запуск
 
-Открыть `index.html` в браузере. Для загрузки фотографий нужен интернет —
-картинки тянутся с Wikimedia Commons по `Special:FilePath`, при офлайне
-карточки показывают заглушку.
+Открыть `index.html` в браузере. Все фотографии товаров лежат в папке
+`img/` и загружаются локально — интернет для карточек не нужен. Если
+картинка не найдётся, карточка покажет заглушку.
 
 ## Публикация на GitHub Pages
 
@@ -39,7 +39,32 @@ create polnoch --public --source . --push` (нужен установленны�
 ## Структура
 
 - `index.html` — вся страница: стили, каталог из 12 позиций, корзина, возрастной экран.
+- `img/` — фотографии товаров (600×450, JPEG): `tenga-flip-hole.jpg`,
+  `tenga-rolling-head-cup.jpg`, `fleshlight.jpg`, `glass-dildo.jpg`,
+  `silicone-dildo.jpg`, `iroha-fit.jpg`, `fun-factory.jpg`, `smartballs.jpg`,
+  `vibrating-ring.jpg`, `we-vibe-tango.jpg`, `durex-massage.jpg`, `toy-cleaner.jpg`.
 - `README.md` — этот файл.
+
+## Фотографии
+
+Снимки взяты с Wikimedia Commons под свободными лицензиями (CC BY, CC BY-SA
+и общественное достояние) и приведены к формату 4:3 (600×450) на нейтральном
+фоне. Авторы и лицензии:
+
+| Файл | Автор | Лицензия |
+|---|---|---|
+| `tenga-flip-hole.jpg` | Ars Tengalogia | CC BY 2.0 |
+| `tenga-rolling-head-cup.jpg` | Banalities | CC BY 2.0 |
+| `fleshlight.jpg` | stnu | CC BY-SA 2.0 |
+| `glass-dildo.jpg` | JennyD | CC BY-SA 3.0 |
+| `silicone-dildo.jpg` | VilHaMer | CC BY-SA 3.0 |
+| `iroha-fit.jpg` | Jh1dow | CC BY-SA 4.0 |
+| `fun-factory.jpg` | Morderska | CC BY-SA 3.0 |
+| `smartballs.jpg` | Morderska | CC BY-SA 3.0 |
+| `vibrating-ring.jpg` | Marc66 | CC BY-SA 4.0 |
+| `we-vibe-tango.jpg` | Nathan Grasso | CC BY-SA 4.0 |
+| `durex-massage.jpg` | Pava | общественное достояние |
+| `toy-cleaner.jpg` | Donald Trung | CC BY-SA 4.0 |
 
 ## Заметки
 

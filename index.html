@@ -367,10 +367,12 @@
 <footer>
   <p class="note">
     «Полночь» — демонстрационный проект. Фотографии товаров взяты с Wikimedia Commons и принадлежат их авторам:
-    Tenga Flip Hole и Rolling Head Cup — Ed g2s; Fleshlight — Fleshlight.com (обзорное фото);
-    стеклянный и силиконовый дилдо, Smartballs, кольцо с вибрацией, набор Fun Factory — фото с открытой лицензией Commons;
-    Iroha Mini, We-Vibe Tango — Tenga и We-Vibe (пресс-материалы); лубрикант Durex — открытый снимок товара;
-    очиститель — фото бытовой упаковки. Все изображения используются в ознакомительных целях.
+    Tenga Flip Hole — Ars Tengalogia (CC BY 2.0); Tenga Rolling Head Cup — Banalities (CC BY 2.0);
+    Fleshlight — stnu (CC BY-SA 2.0); стеклянный дилдо — JennyD (CC BY-SA 3.0); силиконовый дилдо — VilHaMer (CC BY-SA 3.0);
+    iroha fit — Jh1dow (CC BY-SA 4.0); Fun Factory и Smartballs — Morderska (CC BY-SA 3.0);
+    кольцо с вибрацией — Marc66 (CC BY-SA 4.0); We-Vibe Tango — Nathan Grasso (CC BY-SA 4.0);
+    Durex — Pava (общественное достояние); очиститель для игрушек — Donald Trung (CC BY-SA 4.0).
+    Все изображения используются в ознакомительных целях.
   </p>
   <span class="age">18+</span>
 </footer>
@@ -378,55 +380,55 @@
 <div id="toast"></div>
 
 <script>
-const C = name => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(name) + "?width=640";
+const C = name => "img/" + name;
 
 const PRODUCTS = [
   { id: 1,  num: "01", name: "Tenga Flip Hole",            cat: "male",      price: 8990, old: 10990, badge: "Хит",
-    img: "Tenga Flip Hole.jpg", credit: "Ed g2s",
+    img: "tenga-flip-hole.jpg", credit: "Ars Tengalogia / CC BY 2.0",
     specs: "ТПЭ · 17,5 см · управляемое давление",
     desc: "Мастурбатор с жёстким корпусом и боковыми кнопками: нажатие меняет силу внутреннего давления по всей длине. Легко разбирается для мытья." },
   { id: 2,  num: "02", name: "Tenga Rolling Head Cup",     cat: "male",      price: 1990,
-    img: "Tenga Rolling Head Cup.jpg", credit: "Ed g2s",
+    img: "tenga-rolling-head-cup.jpg", credit: "Banalities / CC BY 2.0",
     specs: "ТПЭ · одноразовый · 15 см",
     desc: "Одноразовый мастурбатор с подвижной верхушкой: головка отклоняется и вращается, прорабатывая основание. Не требует подготовки и ухода." },
   { id: 3,  num: "03", name: "Fleshlight Pink Lady",       cat: "male",      price: 5490,
-    img: "Fleshlight.jpg", credit: "Wikimedia Commons",
+    img: "fleshlight.jpg", credit: "stnu / CC BY-SA 2.0",
     specs: "SuperSkin · 25 см · корпус-фонарик",
     desc: "Классика жанра. Запатентованный материал SuperSkin имитирует кожу, а крышка корпуса регулирует силу всасывания. Служит годами при правильном уходе." },
   { id: 4,  num: "04", name: "Дилдо стеклянный",           cat: "female",    price: 2390,
-    img: "Glass dildo.jpg", credit: "Wikimedia Commons",
+    img: "glass-dildo.jpg", credit: "JennyD / CC BY-SA 3.0",
     specs: "боросиликатное стекло · 18 см",
     desc: "Гладкое боросиликатное стекло: гипоаллергенно, совместимо с любыми смазками и выдерживает нагрев и охлаждение — температурные игры доступны без риска." },
   { id: 5,  num: "05", name: "Дилдо силиконовый",          cat: "female",    price: 1890, old: 2290,
-    img: "Silicone dildo.jpg", credit: "Wikimedia Commons",
+    img: "silicone-dildo.jpg", credit: "VilHaMer / CC BY-SA 3.0",
     specs: "платиновый силикон · 16 см · присоска",
     desc: "Матовый платиновый силикон с гибким стержнем и присоской в основании — крепится к любой ровной поверхности и не боится горячей воды." },
   { id: 6,  num: "06", name: "Tenga Iroha Mini",          cat: "female",    price: 3490, badge: "Хит",
-    img: "Tenga Iroha Mini.jpg", credit: "Tenga",
+    img: "iroha-fit.jpg", credit: "Jh1dow / CC BY-SA 4.0",
     specs: "силикон · 2 режима · до 5 часов работы",
     desc: "Миниатюрный вибратор каплевидной формы в мягкой силиконовой оболочке. Одна кнопка, два уровня интенсивности, заряда хватает на несколько вечеров." },
   { id: 7,  num: "07", name: "Набор Fun Factory Starter",  cat: "couple",    price: 7990, old: 9490,
-    img: "Fun Factory toys.jpg", credit: "Wikimedia Commons",
+    img: "fun-factory.jpg", credit: "Morderska / CC BY-SA 3.0",
     specs: "3 предмета · силикон · Германия",
     desc: "Стартовый набор из трёх небольших игрушек немецкой фабрики. Компактные размеры, яркий силикон и честная цена вместо разочарования в первом опыте." },
   { id: 8,  num: "08", name: "Fun Factory Smartballs Duo", cat: "female",    price: 3990,
-    img: "Smartballs.jpg", credit: "Wikimedia Commons",
+    img: "smartballs.jpg", credit: "Morderska / CC BY-SA 3.0",
     specs: "силикон · 2 шарика · шнур для извлечения",
     desc: "Вагинальные шарики со смещённым внутренним грузом: каждое движение отзывается мягкой вибрацией, а тренировка мышц тазового дна происходит сама собой." },
   { id: 9,  num: "09", name: "Кольцо с вибрацией",         cat: "couple",    price: 1290,
-    img: "Vibrating cock ring.jpg", credit: "Wikimedia Commons",
+    img: "vibrating-ring.jpg", credit: "Marc66 / CC BY-SA 4.0",
     specs: "силикон · 10 режимов · водостойкое",
     desc: "Эластичное кольцо со съёмным вибро-блоком. Продлевает эрекцию и одновременно работает как стимулятор для партнёрши — два в одном по честной цене." },
   { id: 10, num: "10", name: "We-Vibe Tango",              cat: "couple",    price: 8990,
-    img: "We-Vibe Tango.jpg", credit: "We-Vibe",
+    img: "we-vibe-tango.jpg", credit: "Nathan Grasso / CC BY-SA 4.0",
     specs: "глубокая вибрация · USB · водостойкий",
     desc: "Компактный вибробуллет с редкой для малютки низкочастотной вибрацией — «рычание» вместо пискли. Два-четыре часа работы, зарядка по USB." },
   { id: 11, num: "11", name: "Лубрикант Durex Play",       cat: "accessory", price: 590,
-    img: "Durex Play lubricant.jpg", credit: "Wikimedia Commons",
+    img: "durex-massage.jpg", credit: "Pava / Public domain",
     specs: "50 мл · водная основа",
     desc: "Гель на водной основе: совместим с игрушками из любого материала и с презервативами, легко смывается, не липнет." },
   { id: 12, num: "12", name: "Очиститель игрушек",         cat: "accessory", price: 690,
-    img: "Cleaning spray.jpg", credit: "Wikimedia Commons",
+    img: "toy-cleaner.jpg", credit: "Donald Trung / CC BY-SA 4.0",
     specs: "200 мл · без спирта",
     desc: "Антибактериальный спрей без спирта: распылить, протереть, дать высохнуть. Подходит силикону, стеклу и термопластичному эластомеру." },
 ];
