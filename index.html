@@ -3,384 +3,987 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Полночь — магазин для взрослых</title>
-<meta name="description" content="Полночь — небольшой магазин товаров для взрослых. Анонимная доставка, сертифицированные материалы. 18+">
+<title>Полночь — бутик для взрослых 18+</title>
+<meta name="description" content="Полночь — небольшой бутик товаров для взрослых. Честные материалы, анонимная доставка в конверте, тихая оплата. Только 18+.">
+<meta name="theme-color" content="#0b0910">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Полночь">
+<meta property="og:title" content="Полночь — бутик для взрослых 18+">
+<meta property="og:description" content="Короткий каталог предметов, о которых принято молчать. Настоящие материалы, честные описания и доставка в конверте без опознавательных знаков. Только 18+.">
+<meta property="og:url" content="https://polnoch-byte.github.io/">
+<meta property="og:image" content="https://polnoch-byte.github.io/img/tenga-flip-hole.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0910'/%3E%3Cpath d='M22 17.2A9 9 0 1 1 13 8a7 7 0 0 0 9 9.2z' fill='%23d9b47c'/%3E%3C/svg%3E">
 <style>
   :root {
-    --paper: #f4efe7;
-    --ink: #211d18;
-    --ink-soft: #6f6659;
-    --line: #d8cfc0;
-    --accent: #8a3b3b;
+    --bg: #0b0910;
+    --bg-2: #110d18;
+    --panel: #15101d;
+    --panel-2: #1a1424;
+    --line: rgba(240, 226, 204, .12);
+    --line-strong: rgba(240, 226, 204, .22);
+    --ink: #f4eee5;
+    --ink-soft: #c6bcae;
+    --muted: #a89e93;
+    --muted-2: #7b7168;
+    --gold: #d9b47c;
+    --gold-2: #f2d9ad;
+    --gold-3: #cfa66a;
+    --rose: #c9566e;
+    --rose-2: #e07a8c;
+    --radius: 20px;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: Georgia, "Times New Roman", serif;
-    background: var(--paper);
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(1100px 700px at 82% -10%, rgba(217, 180, 124, .16), transparent 60%),
+      radial-gradient(900px 640px at -10% 18%, rgba(201, 86, 110, .13), transparent 60%),
+      radial-gradient(900px 800px at 55% 118%, rgba(94, 64, 138, .18), transparent 65%),
+      var(--bg);
     color: var(--ink);
     line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
   }
-  .sans { font-family: "Helvetica Neue", Arial, sans-serif; }
-  a { color: inherit; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body.gated, body.cart-open { overflow: hidden; }
+  ::selection { background: rgba(217, 180, 124, .35); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  svg { flex: none; }
+
+  /* ---------- Верхняя лента ---------- */
+  .topbar {
+    position: relative; z-index: 2;
+    background: linear-gradient(90deg, rgba(217, 180, 124, .04), rgba(217, 180, 124, .11), rgba(201, 86, 110, .08));
+    border-bottom: 1px solid var(--line);
+    font-size: .66rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: #d3c8b8;
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto; padding: 9px 28px;
+    display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
+    text-align: center;
+  }
+  .topbar .sp { color: var(--gold); font-size: .8rem; line-height: 1; }
 
   /* ---------- Шапка ---------- */
-  header {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 22px 4vw; border-bottom: 1px solid var(--ink);
+  header.site {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(11, 9, 16, .55);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    transition: background .3s, border-color .3s;
   }
-  .wordmark { font-size: 1.7rem; letter-spacing: .06em; font-weight: 700; }
-  .wordmark span { color: var(--accent); }
-  nav { display: flex; gap: 26px; align-items: baseline; }
-  nav a {
-    text-decoration: none; text-transform: uppercase; letter-spacing: .14em;
-    font-family: "Helvetica Neue", Arial, sans-serif; font-size: .72rem;
-    color: var(--ink-soft); border-bottom: 1px solid transparent; padding-bottom: 2px;
+  header.site.scrolled { background: rgba(11, 9, 16, .88); border-color: var(--line-strong); }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto; padding: 15px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
   }
-  nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-  #cart-btn {
-    background: none; border: 1px solid var(--ink); padding: 7px 16px;
-    font-family: inherit; text-transform: uppercase; letter-spacing: .12em;
-    font-size: .72rem; cursor: pointer; color: var(--ink);
+  .brand {
+    display: inline-flex; align-items: center; gap: 11px;
+    font-family: var(--font-display); font-weight: 600; font-size: 1.22rem;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
   }
-  #cart-btn:hover { background: var(--ink); color: var(--paper); }
+  .brand svg { color: var(--gold); width: 21px; height: 21px; filter: drop-shadow(0 0 10px rgba(217, 180, 124, .5)); }
+  .brand .dot { color: var(--gold); }
+  nav.main { display: flex; align-items: center; gap: 34px; }
+  nav.main a {
+    position: relative; font-size: .7rem; font-weight: 600; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--muted); padding: 4px 0; transition: color .25s;
+  }
+  nav.main a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+  }
+  nav.main a:hover { color: var(--ink); }
+  nav.main a:hover::after { transform: scaleX(1); }
+  .cart-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 12px 9px 16px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .03);
+    font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--ink); transition: border-color .25s, color .25s, background .25s;
+  }
+  .cart-btn:hover { border-color: rgba(217, 180, 124, .6); color: var(--gold-2); background: rgba(217, 180, 124, .06); }
+  .cart-btn .count {
+    min-width: 23px; height: 23px; padding: 0 6px; border-radius: 999px;
+    display: inline-grid; place-items: center; background: linear-gradient(120deg, var(--gold-2), var(--gold-3));
+    color: #1a1206; font-size: .66rem; font-weight: 800; letter-spacing: 0;
+    transition: transform .25s var(--ease);
+  }
+  .cart-btn.bump .count { animation: bump .45s var(--ease); }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
 
-  /* ---------- Первый экран ---------- */
+  /* ---------- Кнопки ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 26px; border-radius: 999px; border: 1px solid transparent;
+    font-family: var(--font-sans); font-size: .7rem; font-weight: 800;
+    letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+    transition: transform .25s var(--ease), box-shadow .25s, border-color .25s, color .25s, background .25s;
+  }
+  .btn svg { width: 15px; height: 15px; }
+  .btn-gold {
+    background: linear-gradient(120deg, #ecd09b, var(--gold-3)); color: #1a1206;
+    box-shadow: 0 12px 34px -8px rgba(217, 180, 124, .45);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 18px 44px -8px rgba(217, 180, 124, .55); }
+  .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: rgba(217, 180, 124, .65); color: var(--gold-2); background: rgba(217, 180, 124, .05); transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+
+  /* ---------- Hero ---------- */
   .hero {
-    padding: 9vw 4vw 6vw;
-    max-width: 900px;
+    position: relative; z-index: 1;
+    max-width: 1280px; margin: 0 auto; padding: 78px 28px 92px;
+    display: grid; grid-template-columns: 1.08fr .92fr; gap: 44px; align-items: center;
+    min-height: min(840px, calc(100vh - 112px));
   }
-  .hero .overline {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    text-transform: uppercase; letter-spacing: .3em;
-    font-size: .7rem; color: var(--accent); margin-bottom: 20px;
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 11px;
+    font-size: .68rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 26px;
   }
+  .eyebrow .pulse {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 0 0 rgba(217, 180, 124, .6); animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(217, 180, 124, 0); } 100% { box-shadow: 0 0 0 0 rgba(217, 180, 124, 0); } }
   .hero h1 {
-    font-size: clamp(2.4rem, 6vw, 4.4rem);
-    line-height: 1.08; font-weight: 400; letter-spacing: -.01em;
-    margin-bottom: 26px;
+    font-family: var(--font-display); font-weight: 500; font-size: clamp(3.1rem, 6.9vw, 6.1rem);
+    line-height: .96; letter-spacing: -.018em; margin-bottom: 28px;
   }
-  .hero p {
-    max-width: 480px; color: var(--ink-soft); font-size: 1.05rem;
+  .hero h1 em, .section h2 em {
+    font-style: italic;
+    background: linear-gradient(100deg, var(--gold-2) 10%, var(--gold) 55%, #b8905a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .05em;
   }
+  .hero .lead {
+    max-width: 500px; color: var(--ink-soft); font-size: 1.04rem; font-weight: 300;
+    line-height: 1.75; margin-bottom: 38px;
+  }
+  .hero-cta { display: flex; gap: 13px; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; gap: 42px; flex-wrap: wrap; margin-top: 58px; padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-stats dt { font-family: var(--font-display); font-size: 2.15rem; font-weight: 500; line-height: 1; color: var(--ink); }
+  .hero-stats dd { margin-top: 9px; font-size: .64rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); max-width: 140px; line-height: 1.65; }
+
+  /* Луна и орбиты */
+  .hero-art { position: relative; display: flex; align-items: center; justify-content: center; height: 560px; }
+  .moon-glow {
+    position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 180, 124, .34), rgba(201, 86, 110, .14) 44%, transparent 70%);
+    filter: blur(34px); animation: breathe 9s ease-in-out infinite alternate;
+  }
+  @keyframes breathe { from { transform: scale(.94); opacity: .8; } to { transform: scale(1.06); opacity: 1; } }
+  .moon {
+    position: relative; width: 330px; height: 330px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 34% 30%, #fbf3e4 0%, #ecdcc0 28%, #d9bd92 55%, #a8875e 82%, #6d563d 100%);
+    box-shadow:
+      inset -30px -34px 66px rgba(43, 29, 14, .58),
+      inset 14px 16px 42px rgba(255, 246, 228, .35),
+      0 0 90px rgba(217, 180, 124, .32),
+      0 0 220px rgba(201, 86, 110, .12);
+    animation: float 9s ease-in-out infinite alternate;
+  }
+  .moon::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: multiply;
+    background:
+      radial-gradient(circle at 28% 62%, rgba(80, 58, 34, .28) 0 5.5%, transparent 6.5%),
+      radial-gradient(circle at 63% 24%, rgba(80, 58, 34, .22) 0 8.5%, transparent 9.5%),
+      radial-gradient(circle at 73% 64%, rgba(80, 58, 34, .24) 0 11.5%, transparent 12.5%),
+      radial-gradient(circle at 44% 83%, rgba(80, 58, 34, .18) 0 4.5%, transparent 5.5%),
+      radial-gradient(circle at 46% 43%, rgba(80, 58, 34, .11) 0 14%, transparent 15%);
+  }
+  @keyframes float { from { transform: translateY(-9px); } to { transform: translateY(10px); } }
+  .orbit { position: absolute; border-radius: 50%; border: 1px dashed rgba(217, 180, 124, .3); }
+  .orbit-1 { width: 460px; height: 460px; animation: spin 46s linear infinite; }
+  .orbit-2 { width: 590px; height: 590px; border-color: rgba(244, 238, 229, .1); animation: spin 80s linear infinite reverse; }
+  .orbit::before {
+    content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold-2); box-shadow: 0 0 14px rgba(217, 180, 124, .9);
+  }
+  .orbit-2::before { background: var(--rose-2); box-shadow: 0 0 14px rgba(224, 122, 140, .8); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .seal {
+    position: absolute; top: 9%; right: 7%; width: 78px; height: 78px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid rgba(217, 180, 124, .55); background: rgba(15, 11, 22, .68);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; color: var(--gold-2);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .4), inset 0 0 22px rgba(217, 180, 124, .12);
+    animation: float 7s ease-in-out infinite alternate-reverse;
+  }
+  .float-chip {
+    position: absolute; display: inline-flex; align-items: center; gap: 9px;
+    padding: 11px 17px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: rgba(17, 13, 25, .74);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    font-size: .63rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: #e8dfd1;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .38); white-space: nowrap;
+  }
+  .float-chip svg { width: 15px; height: 15px; color: var(--gold); }
+  .chip-1 { bottom: 11%; left: 0; animation: float 8s ease-in-out infinite alternate; }
+  .chip-2 { top: 19%; left: 2%; animation: float 7.5s ease-in-out .8s infinite alternate-reverse; }
+  .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .7; animation: twinkle 3.6s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .15; transform: scale(.7); } }
+
+  /* ---------- Бегущая строка ---------- */
+  .ticker {
+    position: relative; z-index: 1; overflow: hidden; padding: 19px 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, .015);
+  }
+  .ticker-track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
+  .ticker-group { display: flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 22px;
+    font-size: .67rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: #b9ae9f;
+  }
+  .ticker-item::after { content: "✦"; color: var(--gold); letter-spacing: 0; font-size: .8rem; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- Секции ---------- */
+  .section { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 104px 28px; }
+  section[id], footer[id] { scroll-margin-top: 84px; }
+  .band { position: relative; z-index: 1; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 255, 255, .022), rgba(255, 255, 255, .006)); }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 44px; }
+  .section-head .eyebrow { margin-bottom: 16px; }
+  .section h2 {
+    font-family: var(--font-display); font-weight: 500; font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+    line-height: 1.02; letter-spacing: -.012em;
+  }
+  .section-sub { max-width: 390px; color: var(--muted); font-size: .92rem; line-height: 1.75; font-weight: 300; }
 
   /* ---------- Каталог ---------- */
-  section { padding: 30px 4vw 70px; }
-  .catalog-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    flex-wrap: wrap; gap: 12px;
-    border-bottom: 1px solid var(--ink); padding-bottom: 14px; margin-bottom: 4px;
-  }
-  .catalog-head h2 { font-size: 1.4rem; font-weight: 400; }
-  .found { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .75rem; color: var(--ink-soft); letter-spacing: .08em; }
-  .filters {
-    display: flex; gap: 24px; flex-wrap: wrap; padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
   .filters button {
-    background: none; border: none; cursor: pointer;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    text-transform: uppercase; letter-spacing: .12em; font-size: .72rem;
-    color: var(--ink-soft); padding: 2px 0;
-    border-bottom: 1px solid transparent;
+    padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .025); color: #cfc5b7;
+    font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    white-space: nowrap; transition: all .25s var(--ease);
   }
-  .filters button.active { color: var(--ink); border-bottom-color: var(--ink); }
-  .search-row { padding: 16px 0 8px; }
+  .filters button:hover { border-color: rgba(217, 180, 124, .45); color: var(--ink); }
+  .filters button.active {
+    background: linear-gradient(120deg, #ecd09b, var(--gold-3)); border-color: transparent; color: #1a1206;
+    box-shadow: 0 8px 22px -6px rgba(217, 180, 124, .45);
+  }
+  .toolbar-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; flex: 0 1 auto; }
+  .search { position: relative; flex: 1 1 230px; }
+  .search svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
   #search {
-    width: 100%; max-width: 420px;
-    background: transparent; border: none; border-bottom: 1px solid var(--ink);
-    font-family: Georgia, serif; font-size: 1.05rem; color: var(--ink);
-    padding: 8px 2px; outline: none;
+    width: 100%; min-width: 220px; padding: 12px 16px 12px 41px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--ink);
+    font-size: .84rem; outline: none; transition: border-color .25s, box-shadow .25s;
   }
-  #search::placeholder { color: var(--ink-soft); font-style: italic; }
+  #search::placeholder { color: var(--muted-2); }
+  #search:focus { border-color: rgba(217, 180, 124, .55); box-shadow: 0 0 0 3px rgba(217, 180, 124, .12); }
+  select#sort {
+    appearance: none; -webkit-appearance: none; cursor: pointer; padding: 12px 38px 12px 18px;
+    border-radius: 999px; border: 1px solid var(--line); color: #d8cec0; font-size: .78rem; font-weight: 600;
+    background: rgba(255, 255, 255, .03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d9b47c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+    outline: none; transition: border-color .25s;
+  }
+  select#sort:hover, select#sort:focus { border-color: rgba(217, 180, 124, .55); }
+  select#sort option { background: #14101c; color: var(--ink); }
+  .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 22px 0 20px; }
+  .found { font-size: .66rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  #reset {
+    display: inline-flex; align-items: center; gap: 7px; background: none; border: none;
+    color: var(--gold); font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    border-bottom: 1px solid rgba(217, 180, 124, .4); padding-bottom: 3px; transition: color .2s, border-color .2s;
+  }
+  #reset:hover { color: var(--gold-2); border-color: var(--gold-2); }
+  [hidden] { display: none !important; }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 1px; background: var(--line);
-    margin-top: 20px; border: 1px solid var(--line);
-  }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .card {
-    background: var(--paper); padding: 0 0 20px;
-    display: flex; flex-direction: column; position: relative;
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    border-radius: var(--radius); border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .018));
+    transition: transform .45s var(--ease), border-color .3s, box-shadow .45s;
   }
-  .card .num {
-    position: absolute; top: 12px; left: 16px; z-index: 2;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: .7rem; letter-spacing: .2em; color: var(--ink-soft);
+  .card:hover {
+    transform: translateY(-6px); border-color: rgba(217, 180, 124, .45);
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .7), 0 0 0 1px rgba(217, 180, 124, .08);
   }
-  .card .badge {
-    position: absolute; top: 12px; right: 16px; z-index: 2;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
-    color: var(--accent); border: 1px solid var(--accent);
-    padding: 3px 8px; background: var(--paper);
+  .card-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #eae3d6; }
+  .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .card:hover .card-media img { transform: scale(1.055); }
+  .card-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(11, 9, 16, .5) 0%, rgba(11, 9, 16, .06) 26%, transparent 46%);
   }
-  .card .ph {
-    aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 16px;
-    background: #eae3d6; display: flex; align-items: center; justify-content: center;
+  .card-media .fallback, .ci-media .fallback {
+    display: grid; place-items: center; width: 100%; height: 100%; padding: 10px;
+    text-align: center; color: #6b6157; font-size: .7rem; line-height: 1.5;
+    letter-spacing: .08em; text-transform: uppercase; background: #eae3d6;
   }
-  .card .ph img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform .5s ease;
+  .card-num {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(11, 9, 16, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-size: .62rem; font-weight: 800; letter-spacing: .18em; color: #efe6d8;
   }
-  .card:hover .ph img { transform: scale(1.04); }
-  .ph .fallback {
-    font-family: Georgia, serif; font-style: italic;
-    color: var(--ink-soft); font-size: .85rem; text-align: center; padding: 16px;
+  .badge {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    padding: 6px 12px; border-radius: 999px; background: linear-gradient(120deg, var(--gold-2), var(--gold-3));
+    color: #1a1206; font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
   }
-  .card .info { padding: 0 18px; display: flex; flex-direction: column; flex: 1; }
-  .card h3 { font-size: 1.08rem; font-weight: 400; margin-bottom: 4px; }
-  .card .specs {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: .68rem; text-transform: uppercase; letter-spacing: .1em;
-    color: var(--ink-soft); margin-bottom: 8px;
+  .discount {
+    position: absolute; bottom: 14px; right: 14px; z-index: 2;
+    padding: 5px 10px; border-radius: 999px; background: rgba(201, 86, 110, .95);
+    color: #fff; font-size: .64rem; font-weight: 800; letter-spacing: .04em;
+    box-shadow: 0 8px 18px rgba(201, 86, 110, .35);
   }
-  .card .desc { font-size: .9rem; color: var(--ink-soft); flex: 1; margin-bottom: 14px; }
-  .card .buy {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  .card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+  .card-cat { font-size: .6rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.65rem; line-height: 1.1; letter-spacing: -.005em; margin-bottom: 7px; }
+  .card-specs { font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); line-height: 1.55; margin-bottom: 12px; }
+  .card-desc { flex: 1; color: #b6ac9f; font-size: .85rem; font-weight: 400; line-height: 1.7; margin-bottom: 20px; }
+  .card-buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .price { display: flex; flex-direction: column; line-height: 1.1; }
+  .price-old { font-size: .7rem; color: var(--muted-2); text-decoration: line-through; margin-bottom: 4px; }
+  .price-now { font-family: var(--font-display); font-size: 1.68rem; font-weight: 600; color: var(--ink); letter-spacing: .01em; white-space: nowrap; }
+  .add-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 17px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+    font-size: .64rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+    transition: all .25s var(--ease);
   }
-  .card .price { font-size: 1.05rem; }
-  .card .old {
-    color: var(--ink-soft); text-decoration: line-through;
-    font-size: .8rem; margin-right: 6px;
+  .add-btn svg { width: 13px; height: 13px; }
+  .add-btn:hover {
+    background: linear-gradient(120deg, #ecd09b, var(--gold-3)); border-color: transparent; color: #1a1206;
+    box-shadow: 0 10px 26px -8px rgba(217, 180, 124, .5);
   }
-  .card .add {
-    background: var(--ink); color: var(--paper); border: none;
-    padding: 9px 18px; cursor: pointer; font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
-  }
-  .card .add:hover { background: var(--accent); }
+  .add-btn:active { transform: scale(.97); }
+  .empty-state { grid-column: 1 / -1; text-align: center; padding: 74px 20px; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+  .empty-state .big-moon { width: 50px; height: 50px; margin: 0 auto 18px; border-radius: 50%; background: radial-gradient(circle at 34% 32%, #fbf3e4, #d9bd92 55%, #8b6e4a); opacity: .8; }
+  .empty-state h3 { font-family: var(--font-display); font-size: 2rem; font-weight: 500; margin-bottom: 8px; }
+  .empty-state p { color: var(--muted); font-size: .88rem; margin-bottom: 20px; }
 
-  /* ---------- Уход и доставка ---------- */
-  .promise {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px; max-width: 1100px; margin: 0 auto;
-    padding: 40px 4vw 70px; border-top: 1px solid var(--ink);
+  /* ---------- Принципы ---------- */
+  .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .feature {
+    padding: 30px 26px; border-radius: var(--radius); border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+    transition: transform .35s var(--ease), border-color .3s;
   }
-  .promise h3 {
-    font-size: 1.05rem; font-weight: 400; margin-bottom: 8px;
+  .feature:hover { transform: translateY(-5px); border-color: rgba(217, 180, 124, .42); }
+  .feature-icon {
+    width: 52px; height: 52px; margin-bottom: 22px; border-radius: 16px; display: grid; place-items: center;
+    background: rgba(217, 180, 124, .1); border: 1px solid rgba(217, 180, 124, .28); color: var(--gold);
   }
-  .promise h3::before {
-    content: ""; display: block; width: 30px; border-top: 1px solid var(--accent);
-    margin-bottom: 12px;
+  .feature-icon svg { width: 24px; height: 24px; }
+  .feature h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; line-height: 1.15; margin-bottom: 9px; }
+  .feature p { color: var(--muted); font-size: .85rem; line-height: 1.72; font-weight: 300; }
+  .ship-banner {
+    margin-top: 22px; padding: 28px 32px; border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    border: 1px solid rgba(217, 180, 124, .28);
+    background: linear-gradient(100deg, rgba(217, 180, 124, .13), rgba(201, 86, 110, .07) 55%, transparent);
   }
-  .promise p { font-size: .92rem; color: var(--ink-soft); }
+  .ship-banner h3 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 500; line-height: 1.15; margin-bottom: 5px; }
+  .ship-banner p { color: var(--muted); font-size: .85rem; max-width: 560px; }
+  .ship-banner .btn { padding: 13px 22px; }
 
-  /* ---------- Корзина ---------- */
-  #cart {
-    position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100%;
-    background: var(--paper); border-left: 1px solid var(--ink);
-    z-index: 40; padding: 28px 26px;
-    transform: translateX(102%); transition: transform .35s ease;
-    display: flex; flex-direction: column; overflow-y: auto;
+  /* ---------- FAQ ---------- */
+  .faq-wrap { max-width: 880px; margin: 0 auto; }
+  .faq-wrap .section-head { margin-bottom: 18px; }
+  .faq-list details { border-bottom: 1px solid var(--line); }
+  .faq-list details:first-child { border-top: 1px solid var(--line); }
+  .faq-list summary {
+    list-style: none; cursor: pointer; padding: 23px 2px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 500; line-height: 1.2;
+    transition: color .25s;
   }
-  #cart.open { transform: translateX(0); }
-  #cart h2 { font-size: 1.4rem; font-weight: 400; margin-bottom: 4px; }
-  #cart .sub { font-size: .8rem; color: var(--ink-soft); margin-bottom: 22px; }
-  #close-cart {
-    position: absolute; top: 20px; right: 20px;
-    background: none; border: none; cursor: pointer; font-size: 1.1rem;
-    color: var(--ink-soft); font-family: Georgia, serif;
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after {
+    content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid var(--line-strong); color: var(--gold); font-family: var(--font-sans); font-weight: 300;
+    font-size: 1.25rem; line-height: 1; transition: transform .3s var(--ease), background .25s, border-color .25s;
   }
-  .cart-item {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-    padding: 13px 0; border-bottom: 1px solid var(--line);
+  .faq-list summary:hover { color: var(--gold-2); }
+  .faq-list details[open] summary { color: var(--gold-2); }
+  .faq-list details[open] summary::after { transform: rotate(45deg); background: rgba(217, 180, 124, .14); border-color: rgba(217, 180, 124, .45); }
+  .faq-list .answer { padding: 0 44px 24px 2px; color: #b6ac9f; font-size: .9rem; line-height: 1.8; max-width: 740px; }
+  .faq-list .answer a { color: var(--gold); border-bottom: 1px solid rgba(217, 180, 124, .4); }
+
+  /* ---------- Финальный призыв ---------- */
+  .cta-wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 20px 28px 110px; }
+  .cta-card {
+    position: relative; overflow: hidden; text-align: center; padding: 74px 28px;
+    border-radius: 30px; border: 1px solid rgba(217, 180, 124, .28);
+    background:
+      radial-gradient(620px 300px at 50% -10%, rgba(217, 180, 124, .2), transparent 70%),
+      radial-gradient(500px 320px at 85% 110%, rgba(201, 86, 110, .14), transparent 70%),
+      linear-gradient(180deg, #17111f, #0f0b15);
   }
-  .cart-item .nm { font-size: .95rem; }
-  .cart-item .qty { color: var(--ink-soft); font-size: .85rem; }
-  .cart-item button {
-    background: none; border: none; cursor: pointer; color: var(--ink-soft);
-    font-family: "Helvetica Neue", Arial, sans-serif; font-size: .7rem;
-    text-transform: uppercase; letter-spacing: .1em;
-  }
-  .cart-item button:hover { color: var(--accent); }
-  #cart-total {
-    margin-top: auto; padding-top: 18px;
-    border-top: 1px solid var(--ink);
-    display: flex; justify-content: space-between; font-size: 1.15rem;
-  }
-  #ship-note { font-size: .78rem; color: var(--ink-soft); margin-top: 6px; }
-  #checkout {
-    margin-top: 16px; width: 100%;
-    background: var(--ink); color: var(--paper); border: none;
-    padding: 15px; cursor: pointer;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    text-transform: uppercase; letter-spacing: .14em; font-size: .78rem;
-  }
-  #checkout:hover { background: var(--accent); }
-  .empty { color: var(--ink-soft); font-style: italic; margin-top: 30px; }
+  .cta-card .eyebrow { margin-bottom: 18px; }
+  .cta-card h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.02; margin-bottom: 14px; }
+  .cta-card h2 em { font-style: italic; color: var(--gold); }
+  .cta-card p { color: var(--muted); font-size: .94rem; max-width: 460px; margin: 0 auto 30px; line-height: 1.75; }
 
   /* ---------- Подвал ---------- */
-  footer {
-    border-top: 1px solid var(--ink);
-    padding: 30px 4vw 40px; display: flex;
-    justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  footer.site {
+    position: relative; z-index: 1; border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .38));
   }
-  footer .note { font-size: .8rem; color: var(--ink-soft); max-width: 560px; }
-  footer .age {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    border: 1px solid var(--ink); padding: 4px 10px;
-    font-size: .75rem; letter-spacing: .1em; height: fit-content;
+  .footer-inner { max-width: 1280px; margin: 0 auto; padding: 64px 28px 28px; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 44px; }
+  .footer-brand .brand { font-size: 1.35rem; }
+  .footer-brand p { margin-top: 16px; color: var(--muted); font-size: .87rem; line-height: 1.8; max-width: 330px; font-weight: 300; }
+  .footer-col h4 { font-size: .64rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .footer-col a, .footer-col button.linklike {
+    display: block; width: fit-content; padding: 5px 0; color: #c8bfb2; font-size: .86rem;
+    background: none; border: none; text-align: left; transition: color .2s;
   }
+  .footer-col a:hover, .footer-col button.linklike:hover { color: var(--gold-2); }
+  .footer-credits {
+    grid-column: 1 / -1; margin-top: 14px; padding-top: 24px; border-top: 1px solid var(--line);
+    color: var(--muted-2); font-size: .72rem; line-height: 1.8; max-width: 1020px;
+  }
+  .footer-bottom {
+    grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding-top: 20px; color: var(--muted-2); font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .age-badge { border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; color: #cfc5b7; }
 
   /* ---------- Возрастной экран ---------- */
   #gate {
-    position: fixed; inset: 0; z-index: 100;
-    background: #17130e;
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
+    position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+    padding: 24px; overflow-y: auto;
+    background:
+      radial-gradient(700px 520px at 50% 12%, rgba(217, 180, 124, .15), transparent 65%),
+      radial-gradient(820px 620px at 82% 92%, rgba(201, 86, 110, .12), transparent 65%),
+      #08060c;
+    transition: opacity .6s var(--ease), visibility .6s;
   }
-  #gate .inner {
-    text-align: center; max-width: 460px; width: 100%;
-    color: #efe8dc;
-    animation: rise .7s ease both;
+  #gate.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+  .gate-inner { text-align: center; max-width: 480px; animation: rise .8s var(--ease) both; }
+  .gate-moon {
+    width: 66px; height: 66px; margin: 0 auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 32%, #fbf3e4, #d9bd92 55%, #8b6e4a 100%);
+    box-shadow: 0 0 55px rgba(217, 180, 124, .45), inset -10px -12px 24px rgba(43, 29, 14, .5);
+    animation: float 7s ease-in-out infinite alternate;
   }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: none; }
+  .gate-eyebrow { font-size: .66rem; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  #gate h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.3rem, 6vw, 3.3rem); line-height: 1.05; margin-bottom: 16px; }
+  .gate-lead { color: #b3a898; font-size: .95rem; line-height: 1.75; margin-bottom: 34px; }
+  .gate-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .gate-fine { margin-top: 30px; font-size: .7rem; color: #6f665b; letter-spacing: .04em; line-height: 1.7; }
+  #gate .blocked { display: none; text-align: center; max-width: 460px; animation: rise .7s var(--ease) both; }
+  #gate.denied .gate-inner { display: none; }
+  #gate.denied .blocked { display: block; }
+  .blocked h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 5.5vw, 3rem); margin-bottom: 14px; }
+  .blocked p { color: #b3a898; font-size: .94rem; line-height: 1.75; margin-bottom: 26px; }
+  .blocked button.back {
+    background: none; border: 1px solid var(--line-strong); color: var(--muted); border-radius: 999px;
+    padding: 12px 22px; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    transition: all .25s;
   }
-  #gate .moon {
-    width: 44px; height: 44px; border-radius: 50%;
-    margin: 0 auto 28px;
-    background: radial-gradient(circle at 34% 34%, #efe8dc 58%, #b7a98f 100%);
-  }
-  #gate .overline {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    text-transform: uppercase; letter-spacing: .4em;
-    font-size: .7rem; color: #a29683; margin-bottom: 18px;
-  }
-  #gate h1 {
-    font-weight: 400; font-size: clamp(1.9rem, 5vw, 2.7rem);
-    line-height: 1.15; margin-bottom: 16px;
-  }
-  #gate .lead { color: #a29683; font-size: .95rem; margin-bottom: 34px; }
-  #gate .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #gate button {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    text-transform: uppercase; letter-spacing: .16em; font-size: .74rem;
-    padding: 14px 30px; cursor: pointer; transition: all .25s;
-  }
-  #yes {
-    background: #efe8dc; color: #17130e; border: 1px solid #efe8dc;
-  }
-  #yes:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-  #no {
-    background: transparent; color: #a29683; border: 1px solid #4a4238;
-  }
-  #no:hover { border-color: #a29683; color: #efe8dc; }
-  #gate .fine {
-    margin-top: 34px; font-size: .74rem; color: #6e6455;
-    letter-spacing: .04em;
-  }
-  #gate.denied .inner { display: none; }
-  #gate .blocked { display: none; }
-  #gate.denied .blocked { display: block; animation: rise .7s ease both; }
+  .blocked button.back:hover { color: var(--gold-2); border-color: rgba(217, 180, 124, .55); }
 
-  /* ---------- Уведомление ---------- */
+  /* ---------- Корзина ---------- */
+  #overlay {
+    position: fixed; inset: 0; z-index: 110; background: rgba(5, 4, 8, .72);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;
+  }
+  #overlay.show { opacity: 1; visibility: visible; }
+  #cart {
+    position: fixed; top: 0; right: 0; z-index: 120; height: 100%; width: min(440px, 100vw);
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #14101c, #0d0a13);
+    border-left: 1px solid rgba(217, 180, 124, .2);
+    box-shadow: -30px 0 80px rgba(0, 0, 0, .6);
+    transform: translateX(105%); transition: transform .45s var(--ease);
+  }
+  #cart.open { transform: none; }
+  .cart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 26px 26px 18px; border-bottom: 1px solid var(--line); }
+  .cart-over { font-size: .62rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  .cart-head h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 500; line-height: 1.05; margin-top: 5px; }
+  #close-cart {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+    font-size: 1.15rem; line-height: 1; transition: all .2s; flex: none;
+  }
+  #close-cart:hover { background: rgba(255, 255, 255, .06); border-color: rgba(217, 180, 124, .55); color: var(--gold-2); }
+  .cart-progress { padding: 16px 26px; border-bottom: 1px solid var(--line); }
+  .ship-text { display: flex; justify-content: space-between; gap: 12px; font-size: .72rem; color: #c9bfb1; margin-bottom: 9px; }
+  .ship-text b { color: var(--gold-2); font-weight: 700; }
+  .ship-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+  .ship-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--rose)); transition: width .55s var(--ease); }
+  .cart-body { flex: 1; overflow-y: auto; padding: 4px 26px 8px; scrollbar-width: thin; }
+  .cart-body::-webkit-scrollbar { width: 6px; }
+  .cart-body::-webkit-scrollbar-thumb { background: rgba(217, 180, 124, .28); border-radius: 999px; }
+  .cart-item { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .ci-media { width: 68px; height: 68px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #eae3d6; }
+  .ci-media img { width: 100%; height: 100%; object-fit: cover; }
+  .ci-name { font-family: var(--font-display); font-size: 1.18rem; font-weight: 500; line-height: 1.15; margin-bottom: 3px; }
+  .ci-price { font-size: .68rem; color: var(--muted); letter-spacing: .04em; margin-bottom: 9px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+  .qty button {
+    width: 29px; height: 28px; border: none; background: transparent; color: var(--ink);
+    font-size: .95rem; display: grid; place-items: center; transition: background .2s, color .2s;
+  }
+  .qty button:hover { background: rgba(217, 180, 124, .18); color: var(--gold-2); }
+  .qty span { min-width: 26px; text-align: center; font-size: .76rem; font-weight: 700; }
+  .ci-side { align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .ci-total { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .ci-remove {
+    background: none; border: none; padding: 0; color: var(--muted-2); font-size: .62rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
+  }
+  .ci-remove:hover { color: var(--rose-2); border-color: currentColor; }
+  .cart-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 54px 10px 30px; }
+  .empty-moon { width: 54px; height: 54px; border-radius: 50%; margin-bottom: 18px; background: radial-gradient(circle at 34% 32%, #fbf3e4, #d9bd92 55%, #8b6e4a); box-shadow: 0 0 40px rgba(217, 180, 124, .25); opacity: .9; }
+  .cart-empty h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; margin-bottom: 6px; }
+  .cart-empty p { color: var(--muted); font-size: .85rem; line-height: 1.65; max-width: 270px; margin-bottom: 20px; }
+  .cart-empty .btn { padding: 12px 22px; }
+  .cart-foot { padding: 18px 26px 22px; border-top: 1px solid var(--line); background: rgba(0, 0, 0, .22); }
+  .sum-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; color: #c6bcae; font-size: .8rem; }
+  .sum-row.total { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; }
+  .sum-row.total span:last-child { color: var(--gold-2); }
+  #checkout { width: 100%; margin-top: 16px; padding: 15px 22px; }
+  .cart-note { margin-top: 12px; text-align: center; color: var(--muted-2); font-size: .68rem; line-height: 1.6; }
+
+  /* ---------- Тост ---------- */
   #toast {
-    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
-    background: var(--ink); color: var(--paper);
-    padding: 11px 26px; opacity: 0; transition: all .3s; z-index: 60;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: .78rem; letter-spacing: .06em; pointer-events: none;
+    position: fixed; left: 50%; bottom: 28px; z-index: 160; transform: translate(-50%, 16px);
+    display: inline-flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+    padding: 13px 22px; border-radius: 999px; border: 1px solid rgba(217, 180, 124, .45);
+    background: rgba(20, 15, 28, .93); color: var(--ink); font-size: .78rem; letter-spacing: .02em;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    opacity: 0; visibility: hidden; pointer-events: none; text-align: center;
+    transition: opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;
   }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast::before { content: "✦"; color: var(--gold); font-size: .9rem; line-height: 1; }
+  #toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
+  /* ---------- Появление при прокрутке ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 65ms); }
+  .reveal.in { opacity: 1; transform: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Адаптивность ---------- */
+  @media (max-width: 1120px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 64px; padding-bottom: 76px; gap: 18px; }
+    .hero-art { height: 430px; order: 2; }
+    .moon { width: 280px; height: 280px; }
+    .orbit-1 { width: 390px; height: 390px; }
+    .orbit-2 { width: 500px; height: 500px; }
+    .moon-glow { width: 430px; height: 430px; }
+    .hero-stats { margin-top: 42px; }
+  }
+  @media (max-width: 860px) {
+    nav.main { display: none; }
+    .header-inner { padding: 14px 20px; }
+    .section { padding: 82px 20px; }
+    .hero { padding: 54px 20px 68px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; padding: 52px 20px 24px; gap: 32px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .cta-wrap { padding: 10px 20px 84px; }
+    .cta-card { padding: 58px 22px; }
+    .topbar-inner { padding: 8px 18px; gap: 8px; }
+    .topbar .hide-sm { display: none; }
+  }
   @media (max-width: 640px) {
-    header { flex-wrap: wrap; gap: 12px; }
-    nav { order: 3; width: 100%; justify-content: space-between; }
+    .grid { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .toolbar-right { width: 100%; }
+    .search { flex: 1 1 100%; }
+    #sort { flex: 1 1 100%; width: 100%; }
+    .hero-art { height: 360px; }
+    .moon { width: 230px; height: 230px; }
+    .orbit-1 { width: 320px; height: 320px; }
+    .orbit-2 { width: 400px; height: 400px; }
+    .moon-glow { width: 340px; height: 340px; }
+    .seal { width: 62px; height: 62px; font-size: 1.2rem; top: 4%; right: 2%; }
+    .chip-1 { bottom: 3%; left: 2%; }
+    .chip-2 { top: 8%; left: 0; }
+    .hero-stats { gap: 26px; }
+    .hero-stats dt { font-size: 1.75rem; }
+    .hero-cta .btn { flex: 1 1 auto; }
+    .card-body { padding: 18px 18px 20px; }
+    .cart-head { padding: 20px 20px 15px; }
+    .cart-body { padding: 2px 20px 6px; }
+    .cart-progress { padding: 14px 20px; }
+    .cart-foot { padding: 16px 20px 20px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 26px; }
+    .footer-brand { grid-column: auto; }
+    .footer-bottom { font-size: .6rem; }
+    .section-sub { max-width: 100%; }
+    .faq-list .answer { padding-right: 20px; }
+  }
+  @media (max-width: 420px) {
+    .brand { font-size: 1.05rem; letter-spacing: .16em; }
+    .cart-btn span.label { display: none; }
+    .cart-btn { padding: 8px 8px 8px 12px; }
+    .hero h1 { font-size: 2.7rem; }
+    .hero-art { height: 310px; }
+    .moon { width: 195px; height: 195px; }
+    .orbit-1 { width: 270px; height: 270px; }
+    .orbit-2 { width: 330px; height: 330px; }
+    .moon-glow { width: 290px; height: 290px; }
+    .float-chip { font-size: .56rem; padding: 9px 13px; }
+    .seal { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
-<body>
-
-<div id="gate">
-  <div class="inner">
-    <div class="moon"></div>
-    <div class="overline">Полночь</div>
-    <h1>Вам есть 18 лет?</h1>
-    <p class="lead">За этой страницей — магазин товаров для взрослых. По закону он открыт только для совершеннолетних.</p>
-    <div class="btns">
-      <button id="yes">Да, мне 18+</button>
-      <button id="no">Мне меньше</button>
+<body class="gated">
+<!-- Возрастной экран -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-inner">
+    <div class="gate-moon" aria-hidden="true"></div>
+    <div class="gate-eyebrow">Полночь · 18+</div>
+    <h1 id="gate-title">Вам есть 18 лет?</h1>
+    <p class="gate-lead">За этой страницей — магазин товаров для взрослых. По закону он открыт только для совершеннолетних.</p>
+    <div class="gate-btns">
+      <button id="yes" class="btn btn-gold">Да, мне 18+</button>
+      <button id="no" class="btn btn-ghost">Мне меньше</button>
     </div>
-    <p class="fine">Отвечая «да», вы подтверждаете, что достигли совершеннолетия.</p>
+    <p class="gate-fine">Отвечая «да», вы подтверждаете, что достигли совершеннолетия.</p>
   </div>
   <div class="blocked">
-    <div class="moon"></div>
-    <div class="overline">Полночь</div>
+    <div class="gate-moon" aria-hidden="true"></div>
+    <div class="gate-eyebrow">Полночь · 18+</div>
     <h1>Вход закрыт</h1>
-    <p class="lead">Этот магазин предназначен только для лиц старше 18 лет. Возвращайтесь, когда подрастёте.</p>
+    <p>Этот магазин предназначен только для лиц старше 18 лет. Возвращайтесь, когда подрастёте.</p>
+    <button class="back" id="gate-back">Я ошибся(лась) — мне 18+</button>
   </div>
 </div>
 
-<header>
-  <div class="wordmark">Полночь<span>.</span></div>
-  <nav>
-    <a href="#catalog">Каталог</a>
-    <a href="#promise">Доставка</a>
-    <button id="cart-btn" onclick="toggleCart()">Корзина (<span id="cart-count">0</span>)</button>
-  </nav>
+<!-- Верхняя лента -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>Анонимная доставка в конверте</span>
+    <span class="sp hide-sm">✦</span>
+    <span class="hide-sm">Бесплатно от 3 000 ₽</span>
+    <span class="sp hide-sm">✦</span>
+    <span>Только 18+</span>
+  </div>
+</div>
+
+<!-- Шапка -->
+<header class="site" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Полночь — на главную">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span>Полночь<span class="dot">.</span></span>
+    </a>
+    <nav class="main" aria-label="Основная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#promise">Принципы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <button class="cart-btn" id="cart-btn" onclick="toggleCart()" aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="17" height="17"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+      <span class="label">Корзина</span>
+      <span class="count" id="cart-count">0</span>
+    </button>
+  </div>
 </header>
 
-<div class="hero">
-  <div class="overline">Магазин для взрослых · 18+</div>
-  <h1>Короткая ночь<br>и хороший вечер.</h1>
-  <p>Небольшой каталог предметов, о которых принято молчать. Настоящие материалы, честные описания и доставка в конверте без опознавательных знаков.</p>
-</div>
+<main id="top">
+  <!-- Первый экран -->
+  <section class="hero" aria-label="Полночь — бутик для взрослых">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Бутик для взрослых · 18+</div>
+      <h1>Короткая ночь<br>и <em>хороший</em> вечер.</h1>
+      <p class="lead">Небольшой каталог предметов, о которых принято молчать. Настоящие материалы, честные описания и доставка в конверте без опознавательных знаков.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#catalog">Открыть каталог
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#promise">Наши принципы</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>12</dt><dd>позиций в каталоге</dd></div>
+        <div><dt>18+</dt><dd>только для взрослых</dd></div>
+        <div><dt>3 000 ₽</dt><dd>порог бесплатной доставки</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="moon-glow"></div>
+      <div class="orbit orbit-2"></div>
+      <div class="orbit orbit-1"></div>
+      <div class="moon"></div>
+      <div class="seal">18+</div>
+      <div class="float-chip chip-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Без опознавательных знаков
+      </div>
+      <div class="float-chip chip-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        Сертифицировано
+      </div>
+      <i class="star" style="top: 6%; left: 18%; animation-delay: .2s"></i>
+      <i class="star" style="top: 26%; left: 88%; animation-delay: 1.1s"></i>
+      <i class="star" style="top: 72%; left: 10%; animation-delay: 1.8s"></i>
+      <i class="star" style="top: 84%; left: 78%; animation-delay: .7s"></i>
+      <i class="star" style="top: 48%; left: 4%; animation-delay: 2.3s"></i>
+      <i class="star" style="top: 12%; left: 56%; animation-delay: 1.5s"></i>
+      <i class="star" style="top: 92%; left: 36%; animation-delay: .4s"></i>
+      <i class="star" style="top: 60%; left: 94%; animation-delay: 2.6s"></i>
+    </div>
+  </section>
 
-<section id="catalog">
-  <div class="catalog-head">
-    <h2>Каталог</h2>
-    <span class="found" id="found"></span>
+  <!-- Бегущая строка -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span class="ticker-item">Анонимная доставка</span>
+        <span class="ticker-item">Сертифицированные материалы</span>
+        <span class="ticker-item">Упаковка без опознавательных знаков</span>
+        <span class="ticker-item">Тихая оплата</span>
+        <span class="ticker-item">Бесплатно от 3 000 ₽</span>
+        <span class="ticker-item">Только 18+</span>
+      </div>
+      <div class="ticker-group">
+        <span class="ticker-item">Анонимная доставка</span>
+        <span class="ticker-item">Сертифицированные материалы</span>
+        <span class="ticker-item">Упаковка без опознавательных знаков</span>
+        <span class="ticker-item">Тихая оплата</span>
+        <span class="ticker-item">Бесплатно от 3 000 ₽</span>
+        <span class="ticker-item">Только 18+</span>
+      </div>
+    </div>
   </div>
-  <div class="filters" id="filters">
-    <button class="active" data-cat="all">Все</button>
-    <button data-cat="male">Для мужчин</button>
-    <button data-cat="female">Для женщин</button>
-    <button data-cat="couple">Для двоих</button>
-    <button data-cat="accessory">Аксессуары</button>
+
+  <!-- Каталог -->
+  <section class="section" id="catalog">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Каталог · 12 предметов</div>
+        <h2>Выберите <em>свой</em> вечер</h2>
+      </div>
+      <p class="section-sub">Короткий каталог вместо бесконечной витрины: только то, что мы готовы рекомендовать сами.</p>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="Фильтр по категориям">
+        <button class="active" data-cat="all">Все</button>
+        <button data-cat="male">Для мужчин</button>
+        <button data-cat="female">Для женщин</button>
+        <button data-cat="couple">Для двоих</button>
+        <button data-cat="accessory">Аксессуары</button>
+      </div>
+      <div class="toolbar-right">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Найти по названию или материалу…" autocomplete="off" aria-label="Поиск по каталогу">
+        </div>
+        <select id="sort" aria-label="Сортировка">
+          <option value="default">По популярности</option>
+          <option value="cheap">Сначала дешевле</option>
+          <option value="expensive">Сначала дороже</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+    </div>
+    <div class="meta-row">
+      <span class="found" id="found"></span>
+      <button id="reset" hidden>Сбросить фильтры</button>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+    <!-- Принципы -->
+  <section class="band" id="promise">
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Почему Полночь</div>
+          <h2>Тихо, бережно,<br><em>по-взрослому</em></h2>
+        </div>
+        <p class="section-sub">Никакой витрины на весь подъезд и лишних вопросов. Только вы, заказ и несколько продуманных деталей.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal" style="--i:0">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </div>
+          <h3>Нейтральная упаковка</h3>
+          <p>Заказ едет в крафтовом конверте без логотипов и намёков. Курьер не знает содержимого, а вы не объясняетесь с соседями.</p>
+        </article>
+        <article class="feature reveal" style="--i:1">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Только сертифицированное</h3>
+          <p>Каждая позиция имеет декларацию соответствия и производится из материалов, безопасных при контакте с кожей.</p>
+        </article>
+        <article class="feature reveal" style="--i:2">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+          </div>
+          <h3>Тихая оплата</h3>
+          <p>В банковской выписке покупка проходит под обезличенным названием, без указания категории товара.</p>
+        </article>
+        <article class="feature reveal" style="--i:3">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <h3>Доставка от одного дня</h3>
+          <p>Собираем заказ в день оформления и передаём курьеру в непрозрачном пакете. По городу — на следующий день.</p>
+        </article>
+      </div>
+      <div class="ship-banner reveal" style="--i:4">
+        <div>
+          <h3>Бесплатная доставка от 3 000 ₽</h3>
+          <p>Добавьте пару мелочей — и конверт поедет к вам без стоимости доставки. Собирать заказ можно не спеша.</p>
+        </div>
+        <a class="btn btn-gold" href="#catalog">К каталогу</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вопросы -->
+  <section class="section" id="faq">
+    <div class="faq-wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Частые вопросы</div>
+          <h2>Что важно <em>знать</em></h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="reveal" style="--i:0" open>
+          <summary>Это действительно анонимно?</summary>
+          <div class="answer">Да. На конверте нет названия магазина и категории товара, а в выписке банка покупка проходит под нейтральным названием. Курьер видит только адрес и телефон.</div>
+        </details>
+        <details class="reveal" style="--i:1">
+          <summary>Сколько идёт доставка?</summary>
+          <div class="answer">По городу — 1–2 дня после сборки, по стране — от 3 до 7 дней. Заказы от 3 000 ₽ доставляем бесплатно. Трек-номер приходит на почту без упоминания магазина.</div>
+        </details>
+        <details class="reveal" style="--i:2">
+          <summary>Как оплатить заказ?</summary>
+          <div class="answer">В демо-версии оплата имитируется. В реальном магазине доступны карта, СБП и оплата при получении — название магазина в платёжном описании не отображается.</div>
+        </details>
+        <details class="reveal" style="--i:3">
+          <summary>Что с материалами и безопасностью?</summary>
+          <div class="answer">Только сертифицированные материалы: платиновый силикон, боросиликатное стекло, ТПЭ и смазки на водной основе. Каждая позиция имеет декларацию соответствия.</div>
+        </details>
+        <details class="reveal" style="--i:4">
+          <summary>Почему в каталоге так мало товаров?</summary>
+          <div class="answer">Мы намеренно держим короткий каталог: только то, что сами готовы рекомендовать. Новинки добавляем по мере проверки — без бесконечной витрины ради витрины.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Финальный призыв -->
+  <div class="cta-wrap">
+    <div class="cta-card reveal">
+      <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Ночь уже близко</div>
+      <h2>Осталось выбрать <em>вечер</em></h2>
+      <p>Двенадцать предметов, один конверт и полная тишина вокруг. Начните с каталога — остальное мы возьмём на себя.</p>
+      <a class="btn btn-gold" href="#catalog">Собрать заказ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
   </div>
-  <div class="search-row">
-    <input id="search" type="search" placeholder="Найти по названию или материалу…" autocomplete="off">
+</main>
+
+<!-- Подвал -->
+<footer class="site">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Полночь — наверх">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span>Полночь<span class="dot">.</span></span>
+      </a>
+      <p>Небольшой бутик предметов для взрослых. Честные материалы, тихая доставка и никакого стыда — только то, что действительно стоит вашего вечера.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <a href="#catalog">Каталог</a>
+      <a href="#promise">Принципы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#top">Наверх</a>
+    </div>
+    <div class="footer-col">
+      <h4>Категории</h4>
+      <button class="linklike" data-cat-link="male">Для мужчин</button>
+      <button class="linklike" data-cat-link="female">Для женщин</button>
+      <button class="linklike" data-cat-link="couple">Для двоих</button>
+      <button class="linklike" data-cat-link="accessory">Аксессуары</button>
+    </div>
+    <p class="footer-credits">
+      «Полночь» — демонстрационный проект. Фотографии товаров взяты с Wikimedia Commons и принадлежат их авторам:
+      Tenga Flip Hole — Ars Tengalogia (CC BY 2.0); Tenga Rolling Head Cup — Banalities (CC BY 2.0);
+      Fleshlight — stnu (CC BY-SA 2.0); стеклянный дилдо — JennyD (CC BY-SA 3.0); силиконовый дилдо — VilHaMer (CC BY-SA 3.0);
+      iroha fit — Jh1dow (CC BY-SA 4.0); Fun Factory и Smartballs — Morderska (CC BY-SA 3.0);
+      кольцо с вибрацией — Marc66 (CC BY-SA 4.0); We-Vibe Tango — Nathan Grasso (CC BY-SA 4.0);
+      Durex — Pava (общественное достояние); очиститель для игрушек — Donald Trung (CC BY-SA 4.0).
+      Все изображения используются в ознакомительных целях.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 Полночь · демонстрационный проект</span>
+      <span class="age-badge">18+</span>
+    </div>
   </div>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section id="promise">
-  <div><h3>Нейтральная упаковка</h3><p>Заказ едет в крафтовом конверте без логотипов и намёков. Курьер не знает содержимого, а вы не объясняетесь с соседями.</p></div>
-  <div><h3>Только сертифицированное</h3><p>Каждая позиция имеет декларацию соответствия и производится из материалов, безопасных при контакте с кожей.</p></div>
-  <div><h3>Тихая оплата</h3><p>В банковской выписке покупка проходит под обезличенным названием, без указания категории товара.</p></div>
-</section>
-
-<aside id="cart">
-  <button id="close-cart" onclick="toggleCart()">закрыть ×</button>
-  <h2>Корзина</h2>
-  <p class="sub sans">Бесплатная доставка при заказе от 3 000 ₽</p>
-  <div id="cart-items"></div>
-  <div id="cart-total"><span>Итого</span><span id="cart-sum">0 ₽</span></div>
-  <p id="ship-note"></p>
-  <button id="checkout" onclick="checkout()">Оформить заказ</button>
-</aside>
-
-<footer>
-  <p class="note">
-    «Полночь» — демонстрационный проект. Фотографии товаров взяты с Wikimedia Commons и принадлежат их авторам:
-    Tenga Flip Hole — Ars Tengalogia (CC BY 2.0); Tenga Rolling Head Cup — Banalities (CC BY 2.0);
-    Fleshlight — stnu (CC BY-SA 2.0); стеклянный дилдо — JennyD (CC BY-SA 3.0); силиконовый дилдо — VilHaMer (CC BY-SA 3.0);
-    iroha fit — Jh1dow (CC BY-SA 4.0); Fun Factory и Smartballs — Morderska (CC BY-SA 3.0);
-    кольцо с вибрацией — Marc66 (CC BY-SA 4.0); We-Vibe Tango — Nathan Grasso (CC BY-SA 4.0);
-    Durex — Pava (общественное достояние); очиститель для игрушек — Donald Trung (CC BY-SA 4.0).
-    Все изображения используются в ознакомительных целях.
-  </p>
-  <span class="age">18+</span>
 </footer>
 
-<div id="toast"></div>
+<!-- Затемнение и корзина -->
+<div id="overlay" onclick="closeCart()"></div>
+<aside id="cart" aria-label="Корзина" aria-hidden="true">
+  <div class="cart-head">
+    <div>
+      <span class="cart-over">Ваш заказ</span>
+      <h2>Корзина</h2>
+    </div>
+    <button id="close-cart" onclick="closeCart()" aria-label="Закрыть корзину">×</button>
+  </div>
+  <div class="cart-progress" id="cart-progress">
+    <div class="ship-text"><span id="ship-note">До бесплатной доставки — 3 000 ₽</span><b id="ship-percent">0%</b></div>
+    <div class="ship-bar"><div class="ship-fill" id="ship-fill"></div></div>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-foot" id="cart-foot">
+    <div class="sum-row"><span id="sum-label">Товары</span><span id="cart-sum">0 ₽</span></div>
+    <div class="sum-row"><span>Доставка</span><span id="delivery">—</span></div>
+    <div class="sum-row total"><span>Итого</span><span id="cart-total">0 ₽</span></div>
+    <button id="checkout" class="btn btn-gold" onclick="checkout()">Оформить заказ</button>
+    <p class="cart-note">Оплата при получении · упаковка без опознавательных знаков</p>
+  </div>
+</aside>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const C = name => "img/" + name;
+
+const CATS = { male: "Для мужчин", female: "Для женщин", couple: "Для двоих", accessory: "Аксессуары" };
 
 const PRODUCTS = [
   { id: 1,  num: "01", name: "Tenga Flip Hole",            cat: "male",      price: 8990, old: 10990, badge: "Хит",
@@ -433,54 +1036,124 @@ const PRODUCTS = [
     desc: "Антибактериальный спрей без спирта: распылить, протереть, дать высохнуть. Подходит силикону, стеклу и термопластичному эластомеру." },
 ];
 
+const FREE_SHIP = 3000;
+const SHIP_COST = 390;
+
 let cart = [];
 let cat = "all";
 let query = "";
+let sort = "default";
 
 const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+const $ = id => document.getElementById(id);
 
-function render() {
-  const grid = document.getElementById("grid");
+/* ---------- Каталог ---------- */
+function visibleProducts() {
   const list = PRODUCTS.filter(p =>
     (cat === "all" || p.cat === cat) &&
-    (p.name + " " + p.specs + " " + p.desc).toLowerCase().includes(query)
+    (p.name + " " + p.specs + " " + p.desc + " " + CATS[p.cat]).toLowerCase().includes(query)
   );
-  document.getElementById("found").textContent =
-    "показано " + list.length + " из " + PRODUCTS.length;
-  grid.innerHTML = list.map(p => `
-    <article class="card">
-      <span class="num">${p.num}</span>
-      ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
-      <div class="ph">
-        <img src="${C(p.img)}" alt="${p.name}" loading="lazy"
+  if (sort === "cheap") list.sort((a, b) => a.price - b.price);
+  else if (sort === "expensive") list.sort((a, b) => b.price - a.price);
+  else if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+  else list.sort((a, b) => a.id - b.id);
+  return list;
+}
+
+function render() {
+  const grid = $("grid");
+  const list = visibleProducts();
+
+  $("found").textContent = "Показано " + list.length + " из " + PRODUCTS.length;
+  const filtering = cat !== "all" || query !== "";
+  $("reset").hidden = !filtering;
+
+  if (!list.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="big-moon" aria-hidden="true"></div>
+        <h3>Ничего не нашлось</h3>
+        <p>Попробуйте другой запрос или сбросьте фильтры.</p>
+        <button class="btn btn-ghost" onclick="resetFilters()">Сбросить фильтры</button>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map((p, i) => `
+    <article class="card reveal" style="--i:${i}">
+      <div class="card-media">
+        <span class="card-num">${p.num}</span>
+        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+        ${p.old ? `<span class="discount">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : ""}
+        <img src="${C(p.img)}" alt="${p.name}" width="600" height="450" loading="lazy"
              onerror="this.outerHTML='<div class=fallback>фото недоступно<br>без интернета</div>'">
       </div>
-      <div class="info">
+      <div class="card-body">
+        <div class="card-cat">${CATS[p.cat]}</div>
         <h3>${p.name}</h3>
-        <div class="specs">${p.specs}</div>
-        <p class="desc">${p.desc}</p>
-        <div class="buy">
-          <div class="price">${p.old ? `<span class="old">${fmt(p.old)}</span>` : ""}${fmt(p.price)}</div>
-          <button class="add" onclick="addToCart(${p.id})">В корзину</button>
+        <div class="card-specs">${p.specs}</div>
+        <p class="card-desc">${p.desc}</p>
+        <div class="card-buy">
+          <div class="price">
+            ${p.old ? `<span class="price-old">${fmt(p.old)}</span>` : ""}
+            <span class="price-now">${fmt(p.price)}</span>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            В корзину
+          </button>
         </div>
       </div>
     </article>
   `).join("");
+
+  observeReveals();
 }
 
-document.getElementById("filters").addEventListener("click", e => {
-  if (e.target.tagName !== "BUTTON") return;
+function resetFilters() {
+  cat = "all";
+  query = "";
+  sort = "default";
+  $("search").value = "";
+  $("sort").value = "default";
+  document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+  render();
+}
+
+/* ---------- Фильтры и сортировка ---------- */
+$("filters").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
   document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
-  e.target.classList.add("active");
-  cat = e.target.dataset.cat;
+  btn.classList.add("active");
+  cat = btn.dataset.cat;
   render();
 });
 
-document.getElementById("search").addEventListener("input", e => {
+$("search").addEventListener("input", e => {
   query = e.target.value.trim().toLowerCase();
   render();
 });
 
+$("sort").addEventListener("change", e => {
+  sort = e.target.value;
+  render();
+});
+
+$("reset").addEventListener("click", resetFilters);
+
+document.querySelectorAll("[data-cat-link]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    cat = btn.dataset.catLink;
+    query = "";
+    $("search").value = "";
+    document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+    render();
+    $("catalog").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+/* ---------- Корзина ---------- */
 function addToCart(id) {
   const row = cart.find(i => i.id === id);
   if (row) row.qty++;
@@ -489,68 +1162,144 @@ function addToCart(id) {
   toast("Добавлено: " + PRODUCTS.find(p => p.id === id).name);
 }
 
-function drop(id)   { cart = cart.filter(i => i.id !== id);            renderCart(); }
-function minus(id)  { const r = cart.find(i => i.id === id); if (r.qty > 1) r.qty--; else cart = cart.filter(i => i.id !== id); renderCart(); }
-function plus(id)   { cart.find(i => i.id === id).qty++;               renderCart(); }
+function drop(id)  { cart = cart.filter(i => i.id !== id); renderCart(); }
+function minus(id) { const r = cart.find(i => i.id === id); if (r.qty > 1) r.qty--; else cart = cart.filter(i => i.id !== id); renderCart(); }
+function plus(id)  { const r = cart.find(i => i.id === id); r.qty++; renderCart(); }
 
 function renderCart() {
-  const box = document.getElementById("cart-items");
+  const box = $("cart-body");
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const delivery = cart.length ? (sum >= FREE_SHIP ? 0 : SHIP_COST) : 0;
+  const total = sum + delivery;
+
+  $("cart-count").textContent = count;
+  const cb = $("cart-btn");
+  cb.classList.remove("bump");
+  void cb.offsetWidth;
+  cb.classList.add("bump");
+
   box.innerHTML = cart.length ? cart.map(i => `
     <div class="cart-item">
-      <div><div class="nm">${i.name}</div>
-      <div class="qty">${i.qty} шт · ${fmt(i.qty * i.price)}
-        <button onclick="minus(${i.id})">−</button>
-        <button onclick="plus(${i.id})">+</button></div></div>
-      <button onclick="drop(${i.id})">убрать</button>
+      <div class="ci-media"><img src="${C(i.img)}" alt="" width="68" height="68"></div>
+      <div>
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-price">${fmt(i.price)} за шт.</div>
+        <div class="qty">
+          <button onclick="minus(${i.id})" aria-label="Уменьшить количество">−</button>
+          <span>${i.qty}</span>
+          <button onclick="plus(${i.id})" aria-label="Увеличить количество">+</button>
+        </div>
+      </div>
+      <div class="ci-side">
+        <span class="ci-total">${fmt(i.price * i.qty)}</span>
+        <button class="ci-remove" onclick="drop(${i.id})">Убрать</button>
+      </div>
     </div>
-  `).join("") : `<p class="empty">Корзина пуста. Полночь сама себя не проведёт.</p>`;
+  `).join("") : `
+    <div class="cart-empty">
+      <div class="empty-moon" aria-hidden="true"></div>
+      <h3>Пока пусто</h3>
+      <p>Добавьте что-нибудь из каталога — и вечер сложится сам.</p>
+      <button class="btn btn-ghost" onclick="closeCart()">К каталогу</button>
+    </div>`;
 
-  const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  document.getElementById("cart-sum").textContent = fmt(sum);
-  document.getElementById("cart-count").textContent = cart.reduce((s, i) => s + i.qty, 0);
-  document.getElementById("ship-note").textContent =
-    sum >= 3000 ? "Доставка бесплатная" :
-    sum > 0 ? "До бесплатной доставки осталось " + fmt(3000 - sum) : "";
+  const pct = Math.min(100, Math.round(sum / FREE_SHIP * 100));
+  $("ship-percent").textContent = pct + "%";
+  $("ship-fill").style.width = pct + "%";
+  $("ship-note").textContent = sum >= FREE_SHIP
+    ? "Доставка бесплатная — конверт уже в пути"
+    : "До бесплатной доставки — " + fmt(Math.max(0, FREE_SHIP - sum));
+
+  $("sum-label").textContent = cart.length ? "Товары · " + count + " шт." : "Товары";
+  $("cart-sum").textContent = fmt(sum);
+  $("delivery").textContent = !cart.length ? "—" : delivery ? fmt(delivery) : "бесплатно";
+  $("cart-total").textContent = fmt(total);
+  $("cart-foot").hidden = !cart.length;
 }
 
-function toggleCart() { document.getElementById("cart").classList.toggle("open"); }
+function openCart() {
+  $("cart").classList.add("open");
+  $("cart").setAttribute("aria-hidden", "false");
+  $("overlay").classList.add("show");
+  document.body.classList.add("cart-open");
+}
+
+function closeCart() {
+  $("cart").classList.remove("open");
+  $("cart").setAttribute("aria-hidden", "true");
+  $("overlay").classList.remove("show");
+  document.body.classList.remove("cart-open");
+}
+
+function toggleCart() {
+  $("cart").classList.contains("open") ? closeCart() : openCart();
+}
 
 function checkout() {
   if (!cart.length) { toast("Сначала добавьте что-нибудь в корзину"); return; }
-  toast("Заказ принят. Конверт будет у вас через пару дней");
   cart = [];
   renderCart();
-  toggleCart();
+  closeCart();
+  toast("Заказ принят. Конверт будет у вас через пару дней");
 }
 
 function toast(msg) {
-  const t = document.getElementById("toast");
+  const t = $("toast");
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(t._h);
-  t._h = setTimeout(() => t.classList.remove("show"), 2400);
+  t._h = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") document.getElementById("cart").classList.remove("open");
+  if (e.key === "Escape") closeCart();
 });
 
+/* ---------- Появление при прокрутке ---------- */
+let io = null;
+if ("IntersectionObserver" in window) {
+  io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+}
+function observeReveals() {
+  const items = document.querySelectorAll(".reveal:not(.in)");
+  if (!io) { items.forEach(el => el.classList.add("in")); return; }
+  items.forEach(el => io.observe(el));
+}
+
+/* ---------- Шапка ---------- */
+const header = $("site-header");
+const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 14);
+window.addEventListener("scroll", onScroll, { passive: true });
+
 /* ---------- Возрастной экран ---------- */
-const gate = document.getElementById("gate");
+const gate = $("gate");
+function openSite() {
+  localStorage.setItem("polnoch-18", "yes");
+  gate.classList.add("leaving");
+  document.body.classList.remove("gated");
+  setTimeout(() => gate.remove(), 620);
+}
 if (localStorage.getItem("polnoch-18") === "yes") {
-  gate.remove();
+  gate.classList.add("leaving");
+  document.body.classList.remove("gated");
+  setTimeout(() => gate.remove(), 620);
 } else {
-  document.getElementById("yes").onclick = () => {
-    localStorage.setItem("polnoch-18", "yes");
-    gate.style.opacity = "0";
-    gate.style.transition = "opacity .5s";
-    setTimeout(() => gate.remove(), 500);
-  };
-  document.getElementById("no").onclick = () => gate.classList.add("denied");
+  $("yes").onclick = openSite;
+  $("no").onclick = () => gate.classList.add("denied");
+  $("gate-back").onclick = () => gate.classList.remove("denied");
 }
 
 render();
 renderCart();
+observeReveals();
+onScroll();
 </script>
+
+
 </body>
 </html>
