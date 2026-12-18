@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полночь — магазин для взрослых</title>
+<meta name="description" content="Полночь — небольшой магазин товаров для взрослых. Анонимная доставка, сертифицированные материалы. 18+">
+<style>
+  :root {
+    --paper: #f4efe7;
+    --ink: #211d18;
+    --ink-soft: #6f6659;
+    --line: #d8cfc0;
+    --accent: #8a3b3b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .sans { font-family: "Helvetica Neue", Arial, sans-serif; }
+  a { color: inherit; }
+
+  /* ---------- Шапка ---------- */
+  header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 22px 4vw; border-bottom: 1px solid var(--ink);
+  }
+  .wordmark { font-size: 1.7rem; letter-spacing: .06em; font-weight: 700; }
+  .wordmark span { color: var(--accent); }
+  nav { display: flex; gap: 26px; align-items: baseline; }
+  nav a {
+    text-decoration: none; text-transform: uppercase; letter-spacing: .14em;
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: .72rem;
+    color: var(--ink-soft); border-bottom: 1px solid transparent; padding-bottom: 2px;
+  }
+  nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  #cart-btn {
+    background: none; border: 1px solid var(--ink); padding: 7px 16px;
+    font-family: inherit; text-transform: uppercase; letter-spacing: .12em;
+    font-size: .72rem; cursor: pointer; color: var(--ink);
+  }
+  #cart-btn:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---------- Первый экран ---------- */
+  .hero {
+    padding: 9vw 4vw 6vw;
+    max-width: 900px;
+  }
+  .hero .overline {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: .3em;
+    font-size: .7rem; color: var(--accent); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.08; font-weight: 400; letter-spacing: -.01em;
+    margin-bottom: 26px;
+  }
+  .hero p {
+    max-width: 480px; color: var(--ink-soft); font-size: 1.05rem;
+  }
+
+  /* ---------- Каталог ---------- */
+  section { padding: 30px 4vw 70px; }
+  .catalog-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 12px;
+    border-bottom: 1px solid var(--ink); padding-bottom: 14px; margin-bottom: 4px;
+  }
+  .catalog-head h2 { font-size: 1.4rem; font-weight: 400; }
+  .found { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .75rem; color: var(--ink-soft); letter-spacing: .08em; }
+  .filters {
+    display: flex; gap: 24px; flex-wrap: wrap; padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .filters button {
+    background: none; border: none; cursor: pointer;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: .12em; font-size: .72rem;
+    color: var(--ink-soft); padding: 2px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .filters button.active { color: var(--ink); border-bottom-color: var(--ink); }
+  .search-row { padding: 16px 0 8px; }
+  #search {
+    width: 100%; max-width: 420px;
+    background: transparent; border: none; border-bottom: 1px solid var(--ink);
+    font-family: Georgia, serif; font-size: 1.05rem; color: var(--ink);
+    padding: 8px 2px; outline: none;
+  }
+  #search::placeholder { color: var(--ink-soft); font-style: italic; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1px; background: var(--line);
+    margin-top: 20px; border: 1px solid var(--line);
+  }
+  .card {
+    background: var(--paper); padding: 0 0 20px;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .card .num {
+    position: absolute; top: 12px; left: 16px; z-index: 2;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: .7rem; letter-spacing: .2em; color: var(--ink-soft);
+  }
+  .card .badge {
+    position: absolute; top: 12px; right: 16px; z-index: 2;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent);
+    padding: 3px 8px; background: var(--paper);
+  }
+  .card .ph {
+    aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 16px;
+    background: #eae3d6; display: flex; align-items: center; justify-content: center;
+  }
+  .card .ph img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .5s ease;
+  }
+  .card:hover .ph img { transform: scale(1.04); }
+  .ph .fallback {
+    font-family: Georgia, serif; font-style: italic;
+    color: var(--ink-soft); font-size: .85rem; text-align: center; padding: 16px;
+  }
+  .card .info { padding: 0 18px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-size: 1.08rem; font-weight: 400; margin-bottom: 4px; }
+  .card .specs {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--ink-soft); margin-bottom: 8px;
+  }
+  .card .desc { font-size: .9rem; color: var(--ink-soft); flex: 1; margin-bottom: 14px; }
+  .card .buy {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .card .price { font-size: 1.05rem; }
+  .card .old {
+    color: var(--ink-soft); text-decoration: line-through;
+    font-size: .8rem; margin-right: 6px;
+  }
+  .card .add {
+    background: var(--ink); color: var(--paper); border: none;
+    padding: 9px 18px; cursor: pointer; font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+  }
+  .card .add:hover { background: var(--accent); }
+
+  /* ---------- Уход и доставка ---------- */
+  .promise {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px; max-width: 1100px; margin: 0 auto;
+    padding: 40px 4vw 70px; border-top: 1px solid var(--ink);
+  }
+  .promise h3 {
+    font-size: 1.05rem; font-weight: 400; margin-bottom: 8px;
+  }
+  .promise h3::before {
+    content: ""; display: block; width: 30px; border-top: 1px solid var(--accent);
+    margin-bottom: 12px;
+  }
+  .promise p { font-size: .92rem; color: var(--ink-soft); }
+
+  /* ---------- Корзина ---------- */
+  #cart {
+    position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100%;
+    background: var(--paper); border-left: 1px solid var(--ink);
+    z-index: 40; padding: 28px 26px;
+    transform: translateX(102%); transition: transform .35s ease;
+    display: flex; flex-direction: column; overflow-y: auto;
+  }
+  #cart.open { transform: translateX(0); }
+  #cart h2 { font-size: 1.4rem; font-weight: 400; margin-bottom: 4px; }
+  #cart .sub { font-size: .8rem; color: var(--ink-soft); margin-bottom: 22px; }
+  #close-cart {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none; cursor: pointer; font-size: 1.1rem;
+    color: var(--ink-soft); font-family: Georgia, serif;
+  }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 13px 0; border-bottom: 1px solid var(--line);
+  }
+  .cart-item .nm { font-size: .95rem; }
+  .cart-item .qty { color: var(--ink-soft); font-size: .85rem; }
+  .cart-item button {
+    background: none; border: none; cursor: pointer; color: var(--ink-soft);
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: .7rem;
+    text-transform: uppercase; letter-spacing: .1em;
+  }
+  .cart-item button:hover { color: var(--accent); }
+  #cart-total {
+    margin-top: auto; padding-top: 18px;
+    border-top: 1px solid var(--ink);
+    display: flex; justify-content: space-between; font-size: 1.15rem;
+  }
+  #ship-note { font-size: .78rem; color: var(--ink-soft); margin-top: 6px; }
+  #checkout {
+    margin-top: 16px; width: 100%;
+    background: var(--ink); color: var(--paper); border: none;
+    padding: 15px; cursor: pointer;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: .14em; font-size: .78rem;
+  }
+  #checkout:hover { background: var(--accent); }
+  .empty { color: var(--ink-soft); font-style: italic; margin-top: 30px; }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    border-top: 1px solid var(--ink);
+    padding: 30px 4vw 40px; display: flex;
+    justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  footer .note { font-size: .8rem; color: var(--ink-soft); max-width: 560px; }
+  footer .age {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    border: 1px solid var(--ink); padding: 4px 10px;
+    font-size: .75rem; letter-spacing: .1em; height: fit-content;
+  }
+
+  /* ---------- Возрастной экран ---------- */
+  #gate {
+    position: fixed; inset: 0; z-index: 100;
+    background: #17130e;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #gate .inner {
+    text-align: center; max-width: 460px; width: 100%;
+    color: #efe8dc;
+    animation: rise .7s ease both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+  #gate .moon {
+    width: 44px; height: 44px; border-radius: 50%;
+    margin: 0 auto 28px;
+    background: radial-gradient(circle at 34% 34%, #efe8dc 58%, #b7a98f 100%);
+  }
+  #gate .overline {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: .4em;
+    font-size: .7rem; color: #a29683; margin-bottom: 18px;
+  }
+  #gate h1 {
+    font-weight: 400; font-size: clamp(1.9rem, 5vw, 2.7rem);
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  #gate .lead { color: #a29683; font-size: .95rem; margin-bottom: 34px; }
+  #gate .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  #gate button {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: .16em; font-size: .74rem;
+    padding: 14px 30px; cursor: pointer; transition: all .25s;
+  }
+  #yes {
+    background: #efe8dc; color: #17130e; border: 1px solid #efe8dc;
+  }
+  #yes:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #no {
+    background: transparent; color: #a29683; border: 1px solid #4a4238;
+  }
+  #no:hover { border-color: #a29683; color: #efe8dc; }
+  #gate .fine {
+    margin-top: 34px; font-size: .74rem; color: #6e6455;
+    letter-spacing: .04em;
+  }
+  #gate.denied .inner { display: none; }
+  #gate .blocked { display: none; }
+  #gate.denied .blocked { display: block; animation: rise .7s ease both; }
+
+  /* ---------- Уведомление ---------- */
+  #toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--ink); color: var(--paper);
+    padding: 11px 26px; opacity: 0; transition: all .3s; z-index: 60;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: .78rem; letter-spacing: .06em; pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 640px) {
+    header { flex-wrap: wrap; gap: 12px; }
+    nav { order: 3; width: 100%; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="inner">
+    <div class="moon"></div>
+    <div class="overline">Полночь</div>
+    <h1>Вам есть 18 лет?</h1>
+    <p class="lead">За этой страницей — магазин товаров для взрослых. По закону он открыт только для совершеннолетних.</p>
+    <div class="btns">
+      <button id="yes">Да, мне 18+</button>
+      <button id="no">Мне меньше</button>
+    </div>
+    <p class="fine">Отвечая «да», вы подтверждаете, что достигли совершеннолетия.</p>
+  </div>
+  <div class="blocked">
+    <div class="moon"></div>
+    <div class="overline">Полночь</div>
+    <h1>Вход закрыт</h1>
+    <p class="lead">Этот магазин предназначен только для лиц старше 18 лет. Возвращайтесь, когда подрастёте.</p>
+  </div>
+</div>
+
+<header>
+  <div class="wordmark">Полночь<span>.</span></div>
+  <nav>
+    <a href="#catalog">Каталог</a>
+    <a href="#promise">Доставка</a>
+    <button id="cart-btn" onclick="toggleCart()">Корзина (<span id="cart-count">0</span>)</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="overline">Магазин для взрослых · 18+</div>
+  <h1>Короткая ночь<br>и хороший вечер.</h1>
+  <p>Небольшой каталог предметов, о которых принято молчать. Настоящие материалы, честные описания и доставка в конверте без опознавательных знаков.</p>
+</div>
+
+<section id="catalog">
+  <div class="catalog-head">
+    <h2>Каталог</h2>
+    <span class="found" id="found"></span>
+  </div>
+  <div class="filters" id="filters">
+    <button class="active" data-cat="all">Все</button>
+    <button data-cat="male">Для мужчин</button>
+    <button data-cat="female">Для женщин</button>
+    <button data-cat="couple">Для двоих</button>
+    <button data-cat="accessory">Аксессуары</button>
+  </div>
+  <div class="search-row">
+    <input id="search" type="search" placeholder="Найти по названию или материалу…" autocomplete="off">
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="promise">
+  <div><h3>Нейтральная упаковка</h3><p>Заказ едет в крафтовом конверте без логотипов и намёков. Курьер не знает содержимого, а вы не объясняетесь с соседями.</p></div>
+  <div><h3>Только сертифицированное</h3><p>Каждая позиция имеет декларацию соответствия и производится из материалов, безопасных при контакте с кожей.</p></div>
+  <div><h3>Тихая оплата</h3><p>В банковской выписке покупка проходит под обезличенным названием, без указания категории товара.</p></div>
+</section>
+
+<aside id="cart">
+  <button id="close-cart" onclick="toggleCart()">закрыть ×</button>
+  <h2>Корзина</h2>
+  <p class="sub sans">Бесплатная доставка при заказе от 3 000 ₽</p>
+  <div id="cart-items"></div>
+  <div id="cart-total"><span>Итого</span><span id="cart-sum">0 ₽</span></div>
+  <p id="ship-note"></p>
+  <button id="checkout" onclick="checkout()">Оформить заказ</button>
+</aside>
+
+<footer>
+  <p class="note">
+    «Полночь» — демонстрационный проект. Фотографии товаров взяты с Wikimedia Commons и принадлежат их авторам:
+    Tenga Flip Hole и Rolling Head Cup — Ed g2s; Fleshlight — Fleshlight.com (обзорное фото);
+    стеклянный и силиконовый дилдо, Smartballs, кольцо с вибрацией, набор Fun Factory — фото с открытой лицензией Commons;
+    Iroha Mini, We-Vibe Tango — Tenga и We-Vibe (пресс-материалы); лубрикант Durex — открытый снимок товара;
+    очиститель — фото бытовой упаковки. Все изображения используются в ознакомительных целях.
+  </p>
+  <span class="age">18+</span>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const C = name => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(name) + "?width=640";
+
+const PRODUCTS = [
+  { id: 1,  num: "01", name: "Tenga Flip Hole",            cat: "male",      price: 8990, old: 10990, badge: "Хит",
+    img: "Tenga Flip Hole.jpg", credit: "Ed g2s",
+    specs: "ТПЭ · 17,5 см · управляемое давление",
+    desc: "Мастурбатор с жёстким корпусом и боковыми кнопками: нажатие меняет силу внутреннего давления по всей длине. Легко разбирается для мытья." },
+  { id: 2,  num: "02", name: "Tenga Rolling Head Cup",     cat: "male",      price: 1990,
+    img: "Tenga Rolling Head Cup.jpg", credit: "Ed g2s",
+    specs: "ТПЭ · одноразовый · 15 см",
+    desc: "Одноразовый мастурбатор с подвижной верхушкой: головка отклоняется и вращается, прорабатывая основание. Не требует подготовки и ухода." },
+  { id: 3,  num: "03", name: "Fleshlight Pink Lady",       cat: "male",      price: 5490,
+    img: "Fleshlight.jpg", credit: "Wikimedia Commons",
+    specs: "SuperSkin · 25 см · корпус-фонарик",
+    desc: "Классика жанра. Запатентованный материал SuperSkin имитирует кожу, а крышка корпуса регулирует силу всасывания. Служит годами при правильном уходе." },
+  { id: 4,  num: "04", name: "Дилдо стеклянный",           cat: "female",    price: 2390,
+    img: "Glass dildo.jpg", credit: "Wikimedia Commons",
+    specs: "боросиликатное стекло · 18 см",
+    desc: "Гладкое боросиликатное стекло: гипоаллергенно, совместимо с любыми смазками и выдерживает нагрев и охлаждение — температурные игры доступны без риска." },
+  { id: 5,  num: "05", name: "Дилдо силиконовый",          cat: "female",    price: 1890, old: 2290,
+    img: "Silicone dildo.jpg", credit: "Wikimedia Commons",
+    specs: "платиновый силикон · 16 см · присоска",
+    desc: "Матовый платиновый силикон с гибким стержнем и присоской в основании — крепится к любой ровной поверхности и не боится горячей воды." },
+  { id: 6,  num: "06", name: "Tenga Iroha Mini",          cat: "female",    price: 3490, badge: "Хит",
+    img: "Tenga Iroha Mini.jpg", credit: "Tenga",
+    specs: "силикон · 2 режима · до 5 часов работы",
+    desc: "Миниатюрный вибратор каплевидной формы в мягкой силиконовой оболочке. Одна кнопка, два уровня интенсивности, заряда хватает на несколько вечеров." },
+  { id: 7,  num: "07", name: "Набор Fun Factory Starter",  cat: "couple",    price: 7990, old: 9490,
+    img: "Fun Factory toys.jpg", credit: "Wikimedia Commons",
+    specs: "3 предмета · силикон · Германия",
+    desc: "Стартовый набор из трёх небольших игрушек немецкой фабрики. Компактные размеры, яркий силикон и честная цена вместо разочарования в первом опыте." },
+  { id: 8,  num: "08", name: "Fun Factory Smartballs Duo", cat: "female",    price: 3990,
+    img: "Smartballs.jpg", credit: "Wikimedia Commons",
+    specs: "силикон · 2 шарика · шнур для извлечения",
+    desc: "Вагинальные шарики со смещённым внутренним грузом: каждое движение отзывается мягкой вибрацией, а тренировка мышц тазового дна происходит сама собой." },
+  { id: 9,  num: "09", name: "Кольцо с вибрацией",         cat: "couple",    price: 1290,
+    img: "Vibrating cock ring.jpg", credit: "Wikimedia Commons",
+    specs: "силикон · 10 режимов · водостойкое",
+    desc: "Эластичное кольцо со съёмным вибро-блоком. Продлевает эрекцию и одновременно работает как стимулятор для партнёрши — два в одном по честной цене." },
+  { id: 10, num: "10", name: "We-Vibe Tango",              cat: "couple",    price: 8990,
+    img: "We-Vibe Tango.jpg", credit: "We-Vibe",
+    specs: "глубокая вибрация · USB · водостойкий",
+    desc: "Компактный вибробуллет с редкой для малютки низкочастотной вибрацией — «рычание» вместо пискли. Два-четыре часа работы, зарядка по USB." },
+  { id: 11, num: "11", name: "Лубрикант Durex Play",       cat: "accessory", price: 590,
+    img: "Durex Play lubricant.jpg", credit: "Wikimedia Commons",
+    specs: "50 мл · водная основа",
+    desc: "Гель на водной основе: совместим с игрушками из любого материала и с презервативами, легко смывается, не липнет." },
+  { id: 12, num: "12", name: "Очиститель игрушек",         cat: "accessory", price: 690,
+    img: "Cleaning spray.jpg", credit: "Wikimedia Commons",
+    specs: "200 мл · без спирта",
+    desc: "Антибактериальный спрей без спирта: распылить, протереть, дать высохнуть. Подходит силикону, стеклу и термопластичному эластомеру." },
+];
+
+let cart = [];
+let cat = "all";
+let query = "";
+
+const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+
+function render() {
+  const grid = document.getElementById("grid");
+  const list = PRODUCTS.filter(p =>
+    (cat === "all" || p.cat === cat) &&
+    (p.name + " " + p.specs + " " + p.desc).toLowerCase().includes(query)
+  );
+  document.getElementById("found").textContent =
+    "показано " + list.length + " из " + PRODUCTS.length;
+  grid.innerHTML = list.map(p => `
+    <article class="card">
+      <span class="num">${p.num}</span>
+      ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+      <div class="ph">
+        <img src="${C(p.img)}" alt="${p.name}" loading="lazy"
+             onerror="this.outerHTML='<div class=fallback>фото недоступно<br>без интернета</div>'">
+      </div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <div class="specs">${p.specs}</div>
+        <p class="desc">${p.desc}</p>
+        <div class="buy">
+          <div class="price">${p.old ? `<span class="old">${fmt(p.old)}</span>` : ""}${fmt(p.price)}</div>
+          <button class="add" onclick="addToCart(${p.id})">В корзину</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("filters").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  cat = e.target.dataset.cat;
+  render();
+});
+
+document.getElementById("search").addEventListener("input", e => {
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+function addToCart(id) {
+  const row = cart.find(i => i.id === id);
+  if (row) row.qty++;
+  else cart.push({ ...PRODUCTS.find(p => p.id === id), qty: 1 });
+  renderCart();
+  toast("Добавлено: " + PRODUCTS.find(p => p.id === id).name);
+}
+
+function drop(id)   { cart = cart.filter(i => i.id !== id);            renderCart(); }
+function minus(id)  { const r = cart.find(i => i.id === id); if (r.qty > 1) r.qty--; else cart = cart.filter(i => i.id !== id); renderCart(); }
+function plus(id)   { cart.find(i => i.id === id).qty++;               renderCart(); }
+
+function renderCart() {
+  const box = document.getElementById("cart-items");
+  box.innerHTML = cart.length ? cart.map(i => `
+    <div class="cart-item">
+      <div><div class="nm">${i.name}</div>
+      <div class="qty">${i.qty} шт · ${fmt(i.qty * i.price)}
+        <button onclick="minus(${i.id})">−</button>
+        <button onclick="plus(${i.id})">+</button></div></div>
+      <button onclick="drop(${i.id})">убрать</button>
+    </div>
+  `).join("") : `<p class="empty">Корзина пуста. Полночь сама себя не проведёт.</p>`;
+
+  const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById("cart-sum").textContent = fmt(sum);
+  document.getElementById("cart-count").textContent = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById("ship-note").textContent =
+    sum >= 3000 ? "Доставка бесплатная" :
+    sum > 0 ? "До бесплатной доставки осталось " + fmt(3000 - sum) : "";
+}
+
+function toggleCart() { document.getElementById("cart").classList.toggle("open"); }
+
+function checkout() {
+  if (!cart.length) { toast("Сначала добавьте что-нибудь в корзину"); return; }
+  toast("Заказ принят. Конверт будет у вас через пару дней");
+  cart = [];
+  renderCart();
+  toggleCart();
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("cart").classList.remove("open");
+});
+
+/* ---------- Возрастной экран ---------- */
+const gate = document.getElementById("gate");
+if (localStorage.getItem("polnoch-18") === "yes") {
+  gate.remove();
+} else {
+  document.getElementById("yes").onclick = () => {
+    localStorage.setItem("polnoch-18", "yes");
+    gate.style.opacity = "0";
+    gate.style.transition = "opacity .5s";
+    setTimeout(() => gate.remove(), 500);
+  };
+  document.getElementById("no").onclick = () => gate.classList.add("denied");
+}
+
+render();
+renderCart();
+</script>
+</body>
+</html>
